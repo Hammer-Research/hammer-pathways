@@ -3,6 +3,7 @@ import numpy as np
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold, cross_val_score
 from sklearn.pipeline import Pipeline
+
 from hammer_pathways.sklearn import MeanRankTransformer
 
 X = np.tile([[1., 2., 3.], [3., 2., 1.]], (6, 1))

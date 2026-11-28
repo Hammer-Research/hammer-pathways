@@ -16,17 +16,18 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install build twine
+      - run: python -m pip install ruff build twine
+      - run: python -m ruff check .
       - run: python -m build
       - run: python -m twine check dist/*
       - name: Install the built wheel, not an editable checkout
-        run: python -m pip install dist/*.whl 'pytest>=7.4,<10'
+        run: |
+          for wheel in dist/*.whl; do python -m pip install "$wheel[test]"; done
       - run: python -m pytest tests -q
       - run: python examples/minimal.py
       - name: Check standalone imports
         run: python -c "import sys; import hammer_pathways; assert not any(m in sys.modules for m in ('gene_rank', 'ingest', 'sklearn', 'torch', 'pandas'))"
       - name: Install and test optional sklearn integration
         run: |
-          python -m pip install 'hammer-pathways[sklearn,test]==0.2.0'
           python -m pytest tests -q
           python examples/pipeline.py
