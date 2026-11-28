@@ -1,12 +1,11 @@
 import numpy as np
 import pytest
-
-pytest.importorskip('sklearn')
 from sklearn.base import clone
 from sklearn.exceptions import NotFittedError
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold, cross_val_score
 from sklearn.pipeline import Pipeline
+
 from hammer_pathways import mean_rank_features
 from hammer_pathways.sklearn import MeanRankTransformer
 
@@ -71,3 +70,9 @@ def test_array_fit_accepts_correctly_named_transform():
     model=transformer().fit([[1,2,3]])
     np.testing.assert_array_equal(model.transform(pd.DataFrame([[1,2,3]],columns=['a','b','c'])),[[.25,.75]])
     with pytest.raises(ValueError):model.get_feature_names_out(['c','b','a'])
+
+
+def test_large_integer_order_survives_adapter():
+    values = np.array([[2**53, 2**53 + 1]], dtype=np.int64)
+    transform = MeanRankTransformer(['a', 'b'], [[0], [1]])
+    np.testing.assert_array_equal(transform.fit_transform(values), [[0., 1.]])

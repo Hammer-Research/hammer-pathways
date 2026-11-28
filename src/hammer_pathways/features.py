@@ -13,7 +13,12 @@ def specimen_ranks(expression: ArrayLike) -> NDArray[np.float64]:
     impute, learn cohort parameters, or change the input array. An empty sample
     axis is supported and returns shape (0, number_of_genes).
     """
-    values = np.asarray(expression, dtype=float)
+    values = np.asarray(expression)
+    # Preserve integer ordering above float64 exact precision.
+    if values.dtype.kind not in "biuf":
+        if values.dtype.kind == "c":
+            raise ValueError("Real-valued matrix required")
+        values = np.asarray(expression, dtype=float)
     if values.ndim != 2 or values.shape[1] < 2 or not np.isfinite(values).all():
         raise ValueError('Finite sample-by-gene matrix with at least two genes required')
     return (rankdata(values, axis=1, method='average') - 1) / (values.shape[1] - 1)

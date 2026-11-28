@@ -1,5 +1,6 @@
 """Synthetic example: no patient data, network, credentials or model needed."""
 import numpy as np
+
 from hammer_pathways import mean_rank_features
 
 genes = ['gene-a', 'gene-b', 'gene-c']

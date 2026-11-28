@@ -41,7 +41,7 @@ class MeanRankTransformer(TransformerMixin, BaseEstimator):
         if (len(names) != len(groups) or any(not isinstance(name, str) or not name.strip() for name in names)
                 or len(set(names)) != len(names)):
             raise ValueError('Unique output names required, one per gene set')
-        values = validate_data(self, X, dtype=float, ensure_min_features=2)
+        values = validate_data(self, X, dtype=None, ensure_min_features=2)
         mean_rank_features(values, genes, genes, groups)
         self.gene_ids_, self.memberships_, self.output_names_ = genes, groups, names
         return self
@@ -56,7 +56,7 @@ class MeanRankTransformer(TransformerMixin, BaseEstimator):
         # Arrays rely on declared order; named inputs are checked above even
         # when training used arrays and sklearn has no feature_names_in_.
         values = X if hasattr(self, 'feature_names_in_') else np.asarray(X)
-        values = validate_data(self, values, reset=False, dtype=float, ensure_min_features=2)
+        values = validate_data(self, values, reset=False, dtype=None, ensure_min_features=2)
         return mean_rank_features(values, self.gene_ids_, self.gene_ids_, self.memberships_)
 
     def get_feature_names_out(self, input_features=None):

@@ -1,5 +1,6 @@
 import numpy as np
 import pytest
+
 from hammer_pathways import mean_rank_features, specimen_ranks
 
 
@@ -35,3 +36,8 @@ def test_order_and_identity_are_explicit():
 
 def test_empty_sample_axis_preserves_output_width():
     assert mean_rank_features(np.empty((0,3)),['a','b','c'],['a','b','c'],[[0],[1,2]]).shape==(0,2)
+
+
+def test_large_integers_remain_distinct():
+    values = np.array([[2**53, 2**53 + 1], [2**63 - 1, 2**63 - 2]], dtype=np.int64)
+    np.testing.assert_array_equal(specimen_ranks(values), [[0., 1.], [1., 0.]])

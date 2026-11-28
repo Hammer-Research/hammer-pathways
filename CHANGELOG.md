@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Preserve large integer ordering during ranking and require sklearn for the full test extra.
+
 ## 0.2.0
 
 - Add optional `MeanRankTransformer` for scikit-learn pipelines and cross-validation.
